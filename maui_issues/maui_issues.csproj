@@ -3,6 +3,8 @@
 	<PropertyGroup>
 		<TargetFrameworks>net10.0-android;net10.0-ios</TargetFrameworks>
 
+        <MauiXamlInflator>SourceGen</MauiXamlInflator>
+        <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
 
 		<OutputType>Exe</OutputType>
 		<RootNamespace>maui_issues</RootNamespace>
