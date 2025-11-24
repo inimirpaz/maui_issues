@@ -4,19 +4,10 @@
              xmlns:local="clr-namespace:maui_issues"
              x:Class="maui_issues.App">
     <Application.Resources>
-        <x:Int32 x:Key="MyRadius">16</x:Int32>
+        <Color x:Key="MyColor">#00FF00</Color>
         
-        <local:IntToCornerRadiusConverter x:Key="IntToCornerRadiusConverter" />
-        
-        <RoundRectangle x:Key="MyRoundRectangle">
-            <RoundRectangle.CornerRadius>
-                <Binding Source="{StaticResource MyRadius}" 
-                         Converter="{StaticResource IntToCornerRadiusConverter}"/>
-            </RoundRectangle.CornerRadius>
-        </RoundRectangle>
-        
-        <Style TargetType="Border" ApplyToDerivedTypes="True">
-            <Setter Property="StrokeShape" Value="{StaticResource MyRoundRectangle}" />
+        <Style ApplyToDerivedTypes="True" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="{local:MyExtension Source={StaticResource MyColor}}" />
         </Style>
     </Application.Resources>
 </Application>

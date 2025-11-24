@@ -12,9 +12,9 @@
     </ContentPage.BindingContext>
 
     <StackLayout Spacing="8">
-        <Border BackgroundColor="White" Padding="24" Margin="16" />
-        <Border BackgroundColor="White" Padding="24" Margin="16" />
-        <Border BackgroundColor="White" Padding="24" Margin="16" />
+        <Border Padding="24" Margin="16" />
+        <Border Padding="24" Margin="16" />
+        <Border Padding="24" Margin="16" />
     </StackLayout>
 </ContentPage>
 
