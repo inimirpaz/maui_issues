@@ -1,7 +1,7 @@
 using Android.App;
 using Android.Runtime;
 
-namespace MauiCollectionViewSelectionRepro;
+namespace MauiIssues;
 
 [Application]
 public class MainApplication : MauiApplication

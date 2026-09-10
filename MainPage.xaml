@@ -1,53 +1,21 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
-    x:Class="MauiCollectionViewSelectionRepro.MainPage"
+    x:Class="MauiIssues.MainPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="CollectionView repro">
+    xmlns:iOsSpecific="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+    xmlns:material="http://schemas.enisn-projects.io/dotnet/maui/uraniumui/material"
+    Title="Title"
+    BackgroundColor="#3D3D3D">
 
-    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="12">
-        <VerticalStackLayout Grid.Row="0" Spacing="4">
-            <Label x:Name="SelectionLabel" Text="Selected: none" />
-        </VerticalStackLayout>
+    <StackLayout Padding="8">
 
-        <CollectionView
-            Grid.Row="1"
-            x:Name="ItemsView"
-            SelectionMode="Single"
-            SelectionChanged="OnSelectionChanged">
-            
-            <CollectionView.ItemsLayout>
-                <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
-            </CollectionView.ItemsLayout>
-            
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Grid Padding="5,10,5,10" BackgroundColor="#3D3D3D" RowSpacing="6" ColumnSpacing="6">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-                        
-                        <!-- UNCOMMENT THE FOLLOWING TO MAKE IT WORK IN 10.0.70+ -->
-                        <!-- <VisualStateManager.VisualStateGroups> -->
-                        <!--     <VisualStateGroupList> -->
-                        <!--         <VisualStateGroup x:Name="CommonStates"> -->
-                        <!--             <VisualState x:Name="Selected"> -->
-                        <!--                 <VisualState.Setters> -->
-                        <!--                     <Setter -->
-                        <!--                         Property="BackgroundColor" -->
-                        <!--                         Value="#3D3D3D" /> -->
-                        <!--                 </VisualState.Setters> -->
-                        <!--             </VisualState> -->
-                        <!--         </VisualStateGroup> -->
-                        <!--     </VisualStateGroupList> -->
-                        <!-- </VisualStateManager.VisualStateGroups> -->
+        <material:PickerField  
+            iOsSpecific:Picker.UpdateMode="WhenFinished"
+            Title="Test" 
+            ItemsSource="{Binding Entities}" 
+            SelectedItem="{Binding SelectedEntity}"
+            ItemDisplayBinding="{Binding Value}" />
 
-                        <Label Grid.Row="0" Grid.Column="0" Text="{Binding Title}" FontSize="Medium" TextColor="#FFF" />
-                        <Label Grid.Row="1" Grid.Column="0" Text="{Binding Description}" FontSize="Small" TextColor="#0F0" />
-                    </Grid>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
-    </Grid>
+    </StackLayout>
 </ContentPage>

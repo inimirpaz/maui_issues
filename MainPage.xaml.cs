@@ -1,34 +1,33 @@
 using System.Collections.ObjectModel;
 
-namespace MauiCollectionViewSelectionRepro;
+namespace MauiIssues;
 
 public partial class MainPage : ContentPage
 {
-    private readonly ObservableCollection<Item> _items =
+    public enum MyEnum
+    {
+        A,
+        B,
+        C,
+    }
+    
+    public List<KeyValuePair<MyEnum, string>> Entities { get; private set; } =
     [
-        new("Alpha", "First item"),
-        new("Beta", "Second item"),
-        new("Gamma", "Third item"),
-        new("Delta", "Fourth item"),
-        new("Epsilon", "Fifth item"),
-        new("Zeta", "Sixth item"),
-        new("Eta", "Seventh item"),
-        new("Theta", "Eighth item")
+        new(MyEnum.A, "One"),
+        new(MyEnum.B, "Two"),
+        new(MyEnum.C, "Three"),
     ];
+
+    public KeyValuePair<MyEnum, string> SelectedEntity
+    {
+        get => field;
+        set { field = value; OnPropertyChanged(); }
+    }
 
     public MainPage()
     {
         InitializeComponent();
-        ItemsView.ItemsSource = _items;
+        SelectedEntity = Entities[0];
+        BindingContext = this;
     }
-
-    private void OnSelectionChanged(object? sender, SelectionChangedEventArgs e)
-    {
-        var current = e.CurrentSelection.FirstOrDefault() as Item;
-        SelectionLabel.Text = current is null
-            ? "Selected: none"
-            : $"Selected: {current.Title}";
-    }
-
-    private sealed record Item(string Title, string Description);
 }

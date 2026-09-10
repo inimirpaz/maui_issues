@@ -2,7 +2,7 @@ using Android.App;
 using Android.Content.PM;
 using Android.OS;
 
-namespace MauiCollectionViewSelectionRepro;
+namespace MauiIssues;
 
 [Activity(
     Theme = "@style/Maui.SplashTheme",
